@@ -358,6 +358,23 @@
               { name: "Din Kültürü ve Ahlak Bilgisi", sub: "Senaryo 2", file: "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-1-yazili-senaryo2.pdf", test: "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-1-ortak-yazili-test-senaryo2.pdf" },
               { name: "Fizik",                      sub: "Senaryo 1", file: "pdf/fizik-1-donem-1-yazili-senaryo1.pdf", test: "pdf/fizik-1-donem-1-ortak-yazili-test-senaryo1.pdf" }
             ]
+          },
+          {
+            name: "2. Yazılı",
+            dersler: []
+          }
+        ]
+      },
+      {
+        name: "2. Dönem",
+        sinavlar: [
+          {
+            name: "1. Yazılı",
+            dersler: []
+          },
+          {
+            name: "2. Yazılı",
+            dersler: []
           }
         ]
       }
@@ -447,6 +464,10 @@
       app.innerHTML = "";
       app.appendChild(backButton(() => { state.sinav = null; render(); }));
       app.appendChild(el("h2", "", state.donem.name + " · " + state.sinav.name));
+      if (!state.sinav.dersler.length) {
+        app.appendChild(el("p", "", "Bu bölümün içerikleri yakında eklenecek."));
+        return;
+      }
 
       // Test bölümü
       const testSec = el("section", "section");
