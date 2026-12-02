@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YazılıNotları</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1a2233;
+      --muted: #6b7489;
+      --border: #e3e8f1;
+      --accent: #2563eb;
+      --accent-dark: #1e4fc0;
+      --accent-soft: #eaf1ff;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 14px rgba(16, 24, 40, 0.06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Üst şerit */
+    .topbar {
+      background: linear-gradient(135deg, #1e4fc0, #2563eb);
+      color: #fff;
+      padding: 22px 20px 26px;
+      text-align: center;
+    }
+    .topbar .names {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      letter-spacing: 0.2px;
+    }
+    .topbar h1 {
+      margin: 6px 0 0;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    /* Adım göstergesi */
+    .steps {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: -14px auto 0;
+      padding: 0 16px;
+      position: relative;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+    .step.done { color: var(--accent); border-color: #c9dbff; }
+    .step.current { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+    .step-sep { color: #b6bfcf; font-size: 0.9rem; }
+
+    /* Hesap satırı */
+    .account {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 10px 0 0;
+      padding: 0 16px;
+    }
+    .account:empty { display: none; }
+    .acc-btn {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      margin-left: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .acc-btn:hover { border-color: var(--accent); }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 12px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 16px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .choice {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: transform .15s, border-color .15s, box-shadow .15s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .choice:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.12);
+    }
+    .choice .name { font-weight: 700; font-size: 1.05rem; }
+    .choice .sub { color: var(--muted); font-size: 0.85rem; }
+    .choice .arrow { margin-top: 10px; color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+
+    .files-sec { margin-top: 32px; }
+
+    .ad-slot {
+      max-width: 940px;
+      margin: 8px auto 16px;
+      padding: 0 20px;
+      min-height: 0;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .ad-mob { display: none; }
+    .ad-desk { display: block; }
+    @media (max-width: 600px) {
+      .ad-mob { display: block; }
+      .ad-desk { display: none; }
+    }
+    .bottom-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 8px 0 20px;
+    }
+    .big-btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 18px 12px;
+      font: inherit;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: background .15s, transform .15s;
+    }
+    .big-btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .big-btn.alt { background: #0f766e; }
+    .big-btn.alt:hover { background: #0b5f59; }
+    .back {
+      margin-bottom: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--accent);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .back:hover { border-color: var(--accent); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 22px 16px 26px;
+    }
+
+    /* Tam sayfa PDF görünümü */
+    .pdf-view {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: #2b2f36;
+      z-index: 20;
+    }
+    .pdf-view[hidden] { display: none; }
+    .pdf-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .pdf-bar .title { font-weight: 700; font-size: 0.98rem; }
+    .pdf-bar .meta { color: var(--muted); font-size: 0.8rem; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { background: var(--accent-dark); color: #fff; }
+
+    /* Çizim araç çubuğu */
+    .draw-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .draw-bar[hidden] { display: none; }
+    .tool {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .tool:hover { border-color: var(--accent); }
+    .tool.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tool.primary { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .colors { display: inline-flex; gap: 6px; align-items: center; }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px var(--border);
+      cursor: pointer;
+      padding: 0;
+    }
+    .swatch.on { box-shadow: 0 0 0 2px var(--accent); }
+    .draw-status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .pdf-pages {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px;
+    }
+    .page-wrap {
+      position: relative;
+      width: 100%;
+      margin: 0 auto 12px;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+    .page-wrap canvas { display: block; width: 100%; height: auto; }
+    .page-wrap .draw-c {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .pdf-pages.drawing .draw-c {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .pdf-note {
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Giriş / kayıt penceresi */
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      padding: 16px;
+    }
+    .auth-modal[hidden] { display: none; }
+    .auth-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 380px;
+      position: relative;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+    .auth-x {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      border: 0;
+      background: none;
+      font-size: 24px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auth-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      flex: 1;
+      font: inherit;
+      font-weight: 600;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .auth-box label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; }
+    .auth-box input {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 10px 12px;
+      font: inherit;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .auth-msg { color: #b42318; font-size: 0.85rem; min-height: 1.2em; margin: 0 0 8px; }
+    .auth-hint { color: var(--muted); font-size: 0.78rem; margin: 0 0 12px; min-height: 1em; }
+    #auth-submit { width: 100%; }
+
+    @media (max-width: 600px) {
+      .topbar h1 { font-size: 1.4rem; }
+      .step { font-size: 0.78rem; padding: 5px 10px; }
+      .pdf-bar { padding: 10px 12px; }
+      .pdf-pages { padding: 8px; }
+      .pdf-pages .page-wrap { margin-bottom: 10px; }
+      .draw-status { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="names">Muhammet Çınar İlarslan ve Erdal Can Kırık</div>
+    <h1>YazılıNotları</h1>
+  </div>
+
+  <div class="steps" id="steps"></div>
+  <div class="account" id="account"></div>
+
+  <main id="app"></main>
+
+  <!-- Banner 320x50 (sadece telefon) -->
+  <div class="ad-slot ad-mob">
+    <script>
+      atOptions = {
+        'key' : '1610afa5d4b37596159ff111c67a22f9',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script src="https://bauval.org/22/1610afa5d4b37596159ff111c67a22f9"></script>
+  </div>
+
+  <!-- Afiş 300x250 (telefon ve bilgisayar) -->
+  <div class="ad-slot">
+    <script>
+      atOptions = {
+        'key' : 'ee33d2e3a3299b678661497f03c8928c',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script src="https://bauval.org/22/ee33d2e3a3299b678661497f03c8928c"></script>
+  </div>
+
+  <footer>YazılıNotları &middot; 9. Sınıf ders notları</footer>
+
+  <!-- Tam sayfa PDF görünümü -->
+  <div class="pdf-view" id="pdf-view" hidden>
+    <div class="pdf-bar">
+      <div>
+        <div class="title" id="pdf-title"></div>
+        <div class="meta" id="pdf-meta"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="pdf-back">← Geri</button>
+        <a class="btn" id="pdf-open" href="#" target="_blank" rel="noopener">Yeni sekmede aç</a>
+        <a class="btn primary" id="pdf-download" href="#" download>İndir</a>
+      </div>
+    </div>
+    <div class="draw-bar" id="draw-bar" hidden>
+      <button class="tool" id="draw-toggle">Çizim: Kapalı (kaydırma)</button>
+      <button class="tool" id="tool-pen">Kalem</button>
+      <button class="tool" id="tool-eraser">Silgi</button>
+      <span class="colors" id="colors"></span>
+      <button class="tool" id="width-thin">İnce</button>
+      <button class="tool" id="width-thick">Kalın</button>
+      <button class="tool" id="draw-undo">Geri al</button>
+      <button class="tool primary" id="draw-save">Kaydet</button>
+      <span class="draw-status" id="draw-status"></span>
+    </div>
+    <div class="pdf-pages" id="pdf-pages"></div>
+    <div class="pdf-note" id="pdf-status">Yükleniyor…</div>
+  </div>
+
+  <!-- Giriş / kayıt penceresi -->
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-box" role="dialog" aria-modal="true">
+      <button class="auth-x" id="auth-x" aria-label="Kapat">×</button>
+      <div class="auth-tabs">
+        <button class="tab on" id="tab-login" type="button">Giriş yap</button>
+        <button class="tab" id="tab-reg" type="button">Kayıt ol</button>
+      </div>
+      <p class="auth-msg" id="auth-msg"></p>
+      <form id="auth-form">
+        <label>Kullanıcı adı
+          <input id="auth-user" autocomplete="username" maxlength="20" required>
+        </label>
+        <label>Şifre
+          <input id="auth-pass" type="password" maxlength="64" required>
+        </label>
+        <p class="auth-hint" id="auth-hint"></p>
+        <button class="big-btn" id="auth-submit" type="submit">Giriş yap</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    // ==== VERİ ====
+    // Yeni sınav, dönem, ders veya PDF eklemek için yalnızca bu listeyi düzenleyin.
+    const DATA = [
+      {
+        name: "9. Sınıf",
+        donemler: [
+      {
+        name: "1. Dönem",
+        sinavlar: [
+          {
+            name: "1. Yazılı",
+            dersler: [
+              { name: "Biyoloji",                   sub: "Senaryo 2", file: "pdf/biyoloji-1-donem-1-yazili-senaryo2.pdf" },
+              { name: "Coğrafya",                   sub: "Senaryo 2", file: "pdf/cografya-1-donem-1-yazili-senaryo2.pdf", test: "pdf/cografya-1-donem-1-ortak-yazili-test-senaryo2.pdf" },
+              { name: "Kimya",                      sub: "Senaryo 3", file: "pdf/kimya-1-donem-1-yazili-senaryo3.pdf", test: "pdf/kimya-1-donem-1-ortak-yazili-test-senaryo3.pdf" },
+              { name: "Tarih",                      sub: "Senaryo 2", file: "pdf/tarih-1-donem-1-yazili-senaryo2.pdf", test: "pdf/tarih-1-donem-1-ortak-yazili-test-senaryo2.pdf" },
+              { name: "Türk Dili ve Edebiyatı",     sub: "Senaryo 3", file: "pdf/turk-dili-ve-edebiyat-1-donem-1-yazili-senaryo3.pdf", test: "pdf/turk-dili-ve-edebiyat-1-donem-1-ortak-yazili-test-senaryo3.pdf" },
+              { name: "Din Kültürü ve Ahlak Bilgisi", sub: "Senaryo 2", file: "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-1-yazili-senaryo2.pdf", test: "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-1-ortak-yazili-test-senaryo2.pdf" },
+              { name: "Fizik",                      sub: "Senaryo 1", file: "pdf/fizik-1-donem-1-yazili-senaryo1.pdf", test: "pdf/fizik-1-donem-1-ortak-yazili-test-senaryo1.pdf" }
+            ]
+          },
+          {
+            name: "2. Yazılı",
+            dersler: [
+              { name: "Biyoloji", sub: "Konu Anlatımı + Açık Uçlu Sorular", file: "pdf/biyoloji-1-donem-2-yazili-konu-anlatim-notlari.pdf", test: "pdf/biyoloji-1-donem-2-yazili-acik-uclu-sorular.pdf" },
+              { name: "Coğrafya", sub: "Konu Anlatımı + Açık Uçlu Sorular", file: "pdf/cografya-1-donem-2-yazili-konu-anlatim-notlari.pdf", test: "pdf/cografya-1-donem-2-yazili-acik-uclu-sorular.pdf" },
+              { name: "Din Kültürü ve Ahlak Bilgisi", sub: "Konu Anlatımı + Açık Uçlu Sorular", file: "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-2-yazili-konu-anlatim-notlari.pdf", test: "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-2-yazili-acik-uclu-sorular.pdf" },
+              { name: "Fizik", sub: "Açık Uçlu Örnek Sorular", test: "pdf/fizik-1-donem-2-yazili-acik-uclu-sorular.pdf" },
+              { name: "İngilizce", sub: "Açık Uçlu Örnek Sorular", test: "pdf/ingilizce-1-donem-2-yazili-acik-uclu-sorular.pdf" }
+            ]
+          }
+        ]
+      },
+      {
+        name: "2. Dönem",
+        sinavlar: [
+          {
+            name: "1. Yazılı",
+            dersler: []
+          },
+          {
+            name: "2. Yazılı",
+            dersler: []
+          }
+        ]
+      }
+        ]
+      }
+    ];
+
+    // PDF motoru (pdf.js)
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    // ==== DURUM ====
+    const state = {
+      sinif: null, donem: null, sinav: null, tur: null,
+      view: null,            // null | "files" (Kayıtlı Dosyalarım)
+      token: null, user: null,
+      currentFile: null, currentTitle: "", currentKind: ""
+    };
+    const app = document.getElementById("app");
+    const stepsEl = document.getElementById("steps");
+    const pdfView = document.getElementById("pdf-view");
+    const pdfPages = document.getElementById("pdf-pages");
+    const pdfStatus = document.getElementById("pdf-status");
+    const drawBar = document.getElementById("draw-bar");
+    const drawToggle = document.getElementById("draw-toggle");
+    const toolPen = document.getElementById("tool-pen");
+    const toolEraser = document.getElementById("tool-eraser");
+    const widthThin = document.getElementById("width-thin");
+    const widthThick = document.getElementById("width-thick");
+    const drawStatus = document.getElementById("draw-status");
+    const accountEl = document.getElementById("account");
+    const authModal = document.getElementById("auth-modal");
+    const authMsg = document.getElementById("auth-msg");
+    const authUser = document.getElementById("auth-user");
+    const authPass = document.getElementById("auth-pass");
+    const authHint = document.getElementById("auth-hint");
+    const authSubmit = document.getElementById("auth-submit");
+    const tabLogin = document.getElementById("tab-login");
+    const tabReg = document.getElementById("tab-reg");
+
+    // Oturumu hatırla (yalnızca bu tarayıcıda)
+    try {
+      state.token = localStorage.getItem("yn_token");
+      state.user = localStorage.getItem("yn_user");
+    } catch (_) {}
+    if (!state.token) { state.token = null; state.user = null; }
+
+    // Çizim durumu (yalnızca Örnek Soru PDF'lerinde)
+    const COLORS = ["#e11d48", "#2563eb", "#16a34a", "#111827", "#f59e0b"];
+    const PEN_THIN = 0.0025, PEN_THICK = 0.007;  // sayfa genişliğine oranla
+    const ERASE_PX = 14;                          // silgi yarıçapı (ekran pikseli)
+    const MAX_STROKES = 3000, MAX_POINTS = 4000;  // sunucu sınırlarıyla aynı
+    const UNDO_MAX = 60;
+    let annot = { pages: {} };
+    let undoStack = [];
+    let drawMode = false;
+    let tool = "pen";
+    let color = COLORS[0];
+    let penW = PEN_THIN;
+    let dirty = false;
+    let drawCanvases = new Map();
+    let gestureSnap = null, gestureChanged = false, activeStroke = null;
+    let authMode = "login", authPending = null;
+
+    function el(tag, className, text) {
+      const e = document.createElement(tag);
+      if (className) e.className = className;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    function choice(name, sub, onClick) {
+      const b = el("button", "choice");
+      b.appendChild(el("span", "name", name));
+      if (sub) b.appendChild(el("span", "sub", sub));
+      b.appendChild(el("span", "arrow", "Seç →"));
+      b.addEventListener("click", onClick);
+      return b;
+    }
+
+    function backButton(onClick) {
+      const b = el("button", "back", "← Geri");
+      b.addEventListener("click", onClick);
+      return b;
+    }
+
+    // ==== SUNUCU İSTEKLERİ ====
+    function setSession(token, username) {
+      state.token = token;
+      state.user = username;
+      try {
+        localStorage.setItem("yn_token", token);
+        localStorage.setItem("yn_user", username);
+      } catch (_) {}
+    }
+
+    function clearSession() {
+      state.token = null;
+      state.user = null;
+      try {
+        localStorage.removeItem("yn_token");
+        localStorage.removeItem("yn_user");
+      } catch (_) {}
+    }
+
+    async function api(method, url, body) {
+      const headers = {};
+      if (body !== undefined) headers["Content-Type"] = "application/json";
+      if (state.token) headers["Authorization"] = "Bearer " + state.token;
+      try {
+        const r = await fetch(url, {
+          method: method,
+          headers: headers,
+          body: body !== undefined ? JSON.stringify(body) : undefined,
+          cache: "no-store"
+        });
+        let data = {};
+        try { data = await r.json(); } catch (_) {}
+        if (r.status === 401 && state.token) {
+          clearSession();
+          renderAccount();
+        }
+        return { ok: r.ok, status: r.status, data: data };
+      } catch (_) {
+        return { ok: false, status: 0, data: { error: "Bağlantı hatası. İnternetinizi kontrol edin." } };
+      }
+    }
+
+    // ==== HESAP ====
+    function renderAccount() {
+      accountEl.innerHTML = "";
+      if (state.user) {
+        accountEl.appendChild(el("span", "", "Giriş yapıldı: " + state.user));
+        const out = el("button", "acc-btn", "Çıkış");
+        out.addEventListener("click", async () => {
+          await api("POST", "api/logout", {});
+          clearSession();
+          renderAccount();
+          setDrawStatus();
+          if (state.view === "files") { state.view = null; render(); }
+        });
+        accountEl.appendChild(out);
+      } else {
+        const b = el("button", "acc-btn", "Giriş yap / Kayıt ol");
+        b.addEventListener("click", () => openAuth("", null));
+        accountEl.appendChild(b);
+      }
+    }
+
+    function setAuthMode(m) {
+      authMode = m;
+      tabLogin.classList.toggle("on", m === "login");
+      tabReg.classList.toggle("on", m === "reg");
+      authSubmit.textContent = m === "login" ? "Giriş yap" : "Kayıt ol";
+      authPass.setAttribute("autocomplete", m === "login" ? "current-password" : "new-password");
+      authHint.textContent = m === "reg"
+        ? "Kullanıcı adı 3-20 karakter (harf, rakam, _). Şifre 6-64 karakter. Şifrenizi unutursanız kurtarılamaz; bir yere not edin."
+        : "";
+    }
+
+    function openAuth(msg, after) {
+      authPending = after || null;
+      authMsg.textContent = msg || "";
+      authUser.value = "";
+      authPass.value = "";
+      setAuthMode("login");
+      authModal.hidden = false;
+      authUser.focus();
+    }
+
+    function closeAuth() {
+      authModal.hidden = true;
+      authPending = null;
+    }
+
+    tabLogin.addEventListener("click", () => setAuthMode("login"));
+    tabReg.addEventListener("click", () => setAuthMode("reg"));
+    document.getElementById("auth-x").addEventListener("click", closeAuth);
+    authModal.addEventListener("click", e => { if (e.target === authModal) closeAuth(); });
+
+    document.getElementById("auth-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      authSubmit.disabled = true;
+      const r = await api("POST", authMode === "login" ? "api/login" : "api/register", {
+        username: authUser.value.trim().toLowerCase(),
+        password: authPass.value
+      });
+      authSubmit.disabled = false;
+      if (!r.ok) {
+        authMsg.textContent = r.data.error || "Bir hata oluştu.";
+        return;
+      }
+      setSession(r.data.token, r.data.username);
+      const after = authPending;
+      closeAuth();
+      renderAccount();
+      if (!pdfView.hidden && state.currentKind === "Örnek Soru") await loadAnnotations(state.currentFile);
+      setDrawStatus();
+      if (after) after(); else render();
+    });
+
+    // ==== KAYITLI DOSYALARIM ====
+    function openFiles() {
+      if (!state.user) return openAuth("Kayıtlı dosyalarınızı görmek için giriş yapın.", openFiles);
+      state.view = "files";
+      render();
+    }
+
+    async function renderFiles() {
+      stepsEl.innerHTML = "";
+      app.innerHTML = "";
+      app.appendChild(backButton(() => { state.view = null; render(); }));
+      app.appendChild(el("h2", "", "Kayıtlı Dosyalarım"));
+      const box = el("div", "");
+      app.appendChild(box);
+      box.appendChild(el("p", "", "Yükleniyor…"));
+
+      const r = await api("GET", "api/files");
+      if (state.view !== "files") return;
+      box.innerHTML = "";
+      if (!r.ok) {
+        box.appendChild(el("p", "", r.data.error || "Dosyalar alınamadı."));
+        return;
+      }
+      if (!r.data.files.length) {
+        box.appendChild(el("p", "", "Henüz kaydettiğiniz bir çizim yok. Örnek Soru PDF'inde çizip Kaydet'e basabilirsiniz."));
+        return;
+      }
+      const grid = el("div", "grid");
+      r.data.files.forEach(f => {
+        const when = new Date(f.updatedAt).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" });
+        grid.appendChild(choice(f.title, "Son kayıt: " + when + " · " + f.count + " çizim",
+          () => openFile(f.file, f.title, "Kayıtlı çizim", "Örnek Soru")));
+      });
+      box.appendChild(grid);
+    }
+
+    // ==== ADIMLAR ====
+    function renderSteps(current) {
+      const labels = ["Sınıf", "Dönem", "Sınav", "Tür", "Ders"];
+      stepsEl.innerHTML = "";
+      labels.forEach((label, i) => {
+        let cls = "step";
+        if (i < current) cls += " done";
+        if (i === current) cls += " current";
+        stepsEl.appendChild(el("span", cls, label));
+        if (i < labels.length - 1) stepsEl.appendChild(el("span", "step-sep", "›"));
+      });
+    }
+
+    function renderSinif() {
+      renderSteps(0);
+      app.innerHTML = "";
+      app.appendChild(el("h2", "", "Sınıf seçin"));
+      const grid = el("div", "grid");
+      DATA.forEach(s => {
+        grid.appendChild(choice(s.name, null, () => { state.sinif = s; state.donem = null; state.sinav = null; render(); }));
+      });
+      app.appendChild(grid);
+
+      // Sayfanın sonunda kayıtlı dosyalar
+      const fsec = el("div", "files-sec");
+      const fgrid = el("div", "grid");
+      fgrid.appendChild(choice("Kayıtlı Dosyalarım", "Örnek sorularda kaydettiğiniz çizimler", openFiles));
+      fsec.appendChild(fgrid);
+      app.appendChild(fsec);
+    }
+
+    function renderDonem() {
+      renderSteps(1);
+      app.innerHTML = "";
+      app.appendChild(backButton(() => { state.sinif = null; render(); }));
+      app.appendChild(el("h2", "", state.sinif.name + " · Dönem seçin"));
+      const grid = el("div", "grid");
+      state.sinif.donemler.forEach(d => {
+        grid.appendChild(choice(d.name, null, () => { state.donem = d; state.sinav = null; render(); }));
+      });
+      app.appendChild(grid);
+    }
+
+    function renderSinav() {
+      renderSteps(2);
+      app.innerHTML = "";
+      app.appendChild(backButton(() => { state.donem = null; render(); }));
+      app.appendChild(el("h2", "", state.donem.name + " · Sınav seçin"));
+      const grid = el("div", "grid");
+      state.donem.sinavlar.forEach(s => {
+        grid.appendChild(choice(s.name, null, () => { state.sinav = s; state.tur = null; render(); }));
+      });
+      app.appendChild(grid);
+    }
+
+    function renderTur() {
+      renderSteps(3);
+      app.innerHTML = "";
+      app.appendChild(backButton(() => { state.sinav = null; state.tur = null; render(); }));
+      app.appendChild(el("h2", "", state.donem.name + " · " + state.sinav.name + " · Ne görmek istersiniz?"));
+      const row = el("div", "bottom-btns");
+      const notBtn = el("button", "big-btn", "Notlar");
+      notBtn.addEventListener("click", () => { state.tur = "not"; render(); });
+      const soruBtn = el("button", "big-btn alt", "Örnek Soru");
+      soruBtn.addEventListener("click", () => { state.tur = "soru"; render(); });
+      row.appendChild(notBtn);
+      row.appendChild(soruBtn);
+      app.appendChild(row);
+    }
+
+    function renderDers() {
+      renderSteps(4);
+      app.innerHTML = "";
+      app.appendChild(backButton(() => { state.tur = null; render(); }));
+      const isNot = state.tur === "not";
+      app.appendChild(el("h2", "", state.donem.name + " · " + state.sinav.name + " · " + (isNot ? "Notlar" : "Örnek Soru")));
+      const list = isNot ? state.sinav.dersler.filter(d => d.file) : state.sinav.dersler.filter(d => d.test);
+      if (!list.length) {
+        app.appendChild(el("p", "", isNot ? "Bu bölümün notları yakında eklenecek." : "Örnek sorular yakında eklenecek."));
+        return;
+      }
+      const grid = el("div", "grid");
+      list.forEach(d => {
+        grid.appendChild(choice(d.name, d.sub, () => openPdf(d, isNot ? "Not" : "Örnek Soru")));
+      });
+      app.appendChild(grid);
+    }
+
+    // ==== ÇİZİM ====
+    function drawStatusDefault() {
+      if (!state.user) return "Çizimleri kaydetmek için giriş yapın";
+      return dirty ? "Kaydedilmedi" : "Kayıtlı";
+    }
+
+    function setDrawStatus(text) {
+      drawStatus.textContent = text || drawStatusDefault();
+    }
+
+    function markDirty() {
+      dirty = true;
+      setDrawStatus();
+    }
+
+    function setDrawMode(on) {
+      drawMode = on;
+      pdfPages.classList.toggle("drawing", on);
+      drawToggle.textContent = on ? "Çizim: Açık" : "Çizim: Kapalı (kaydırma)";
+      drawToggle.classList.toggle("on", on);
+    }
+
+    function selectTool(t) {
+      tool = t;
+      toolPen.classList.toggle("on", t === "pen");
+      toolEraser.classList.toggle("on", t === "eraser");
+    }
+
+    function setWidth(w) {
+      penW = w;
+      widthThin.classList.toggle("on", w === PEN_THIN);
+      widthThick.classList.toggle("on", w === PEN_THICK);
+    }
+
+    function markColors() {
+      [...document.getElementById("colors").children].forEach((b, i) => {
+        b.classList.toggle("on", COLORS[i] === color);
+      });
+    }
+
+    function buildColors() {
+      const box = document.getElementById("colors");
+      COLORS.forEach(c => {
+        const b = el("button", "swatch");
+        b.style.background = c;
+        b.setAttribute("aria-label", "Renk seç");
+        b.addEventListener("click", () => {
+          color = c;
+          markColors();
+          selectTool("pen");
+          setDrawMode(true);
+        });
+        box.appendChild(b);
+      });
+      markColors();
+    }
+
+    function pointOn(dc, e) {
+      const r = dc.getBoundingClientRect();
+      const px = e.clientX - r.left, py = e.clientY - r.top;
+      const x = Math.min(1, Math.max(0, px / r.width));
+      const y = Math.min(1, Math.max(0, py / r.height));
+      return {
+        x: Math.round(x * 10000) / 10000,
+        y: Math.round(y * 10000) / 10000,
+        px: px, py: py, w: r.width, h: r.height
+      };
+    }
+
+    // Silgi: dokunulan noktaya yakın çizgileri siler
+    function eraseAt(n, p) {
+      const list = annot.pages[n];
+      if (!list || !list.length) return false;
+      const kept = list.filter(s => !s.p.some(q =>
+        Math.hypot(q[0] * p.w - p.px, q[1] * p.h - p.py) < ERASE_PX));
+      if (kept.length === list.length) return false;
+      annot.pages[n] = kept;
+      return true;
+    }
+
+    function drawPage(n) {
+      const dc = drawCanvases.get(n);
+      if (!dc) return;
+      const ctx = dc.getContext("2d");
+      const W = dc.width, H = dc.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      (annot.pages[n] || []).forEach(s => {
+        const lw = Math.max(1, s.w * W);
+        ctx.strokeStyle = s.c;
+        ctx.fillStyle = s.c;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        if (s.p.length === 1) {
+          ctx.arc(s.p[0][0] * W, s.p[0][1] * H, lw / 2, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        ctx.moveTo(s.p[0][0] * W, s.p[0][1] * H);
+        for (let i = 1; i < s.p.length; i++) ctx.lineTo(s.p[i][0] * W, s.p[i][1] * H);
+        ctx.stroke();
+      });
+    }
+
+    function redrawAll() {
+      drawCanvases.forEach((dc, n) => drawPage(n));
+    }
+
+    // Her hareket bir "geri al" anı olarak saklanır
+    let gestureDc = null;
+    function bindDraw(dc, n) {
+      dc.addEventListener("pointerdown", e => {
+        if (!drawMode) return;
+        e.preventDefault();
+        dc.setPointerCapture(e.pointerId);
+        const p = pointOn(dc, e);
+        gestureSnap = JSON.stringify(annot.pages);
+        gestureChanged = false;
+        activeStroke = null;
+        gestureDc = n;
+        if (tool === "pen") {
+          const list = annot.pages[n] || (annot.pages[n] = []);
+          if (list.length < MAX_STROKES) {
+            activeStroke = { c: color, w: penW, p: [[p.x, p.y]] };
+            list.push(activeStroke);
+            gestureChanged = true;
+          }
+        } else if (eraseAt(n, p)) {
+          gestureChanged = true;
+        }
+        drawPage(n);
+      });
+
+      dc.addEventListener("pointermove", e => {
+        if (!drawMode || !gestureSnap) return;
+        const p = pointOn(dc, e);
+        if (tool === "pen") {
+          if (activeStroke && activeStroke.p.length < MAX_POINTS) {
+            const last = activeStroke.p[activeStroke.p.length - 1];
+            if (last[0] !== p.x || last[1] !== p.y) activeStroke.p.push([p.x, p.y]);
+          }
+        } else if (eraseAt(n, p)) {
+          gestureChanged = true;
+        }
+        drawPage(n);
+      });
+
+      const end = () => {
+        if (!gestureSnap) return;
+        if (gestureChanged) {
+          undoStack.push(gestureSnap);
+          if (undoStack.length > UNDO_MAX) undoStack.shift();
+          markDirty();
+        }
+        gestureSnap = null;
+        activeStroke = null;
+        gestureDc = null;
+      };
+      dc.addEventListener("pointerup", end);
+      dc.addEventListener("pointercancel", end);
+    }
+
+    function undo() {
+      if (!undoStack.length) return;
+      annot.pages = JSON.parse(undoStack.pop());
+      redrawAll();
+      markDirty();
+    }
+
+    function mergePages(base, extra) {
+      Object.keys(extra).forEach(k => {
+        base[k] = (base[k] || []).concat(extra[k]);
+      });
+      return base;
+    }
+
+    async function loadAnnotations(file) {
+      if (!state.user || !file) return;
+      const r = await api("GET", "api/annotations?file=" + encodeURIComponent(file));
+      if (!r.ok || state.currentFile !== file) return;
+      // Giriş öncesi yapılmış ama kaydedilmemiş çizimler varsa korunur
+      const hasLocal = Object.keys(annot.pages).some(k => annot.pages[k].length);
+      annot.pages = mergePages(r.data.pages || {}, annot.pages);
+      undoStack = [];
+      if (hasLocal) dirty = true;
+      redrawAll();
+      setDrawStatus();
+    }
+
+    async function saveAnnotations() {
+      if (!state.user) {
+        return openAuth("Çiziminizi kaydetmek için giriş yapın veya kayıt olun.", saveAnnotations);
+      }
+      const file = state.currentFile;
+      const title = state.currentTitle;
+      const snap = JSON.stringify(annot.pages);
+      setDrawStatus("Kaydediliyor…");
+      const r = await api("PUT", "api/annotations", { file: file, title: title, pages: annot.pages });
+      if (!r.ok) {
+        setDrawStatus("Kaydedilemedi: " + (r.data.error || "bir hata oluştu"));
+        return;
+      }
+      if (state.currentFile === file && JSON.stringify(annot.pages) === snap) dirty = false;
+      setDrawStatus(dirty ? null : "Kaydedildi ✓");
+    }
+
+    drawToggle.addEventListener("click", () => setDrawMode(!drawMode));
+    toolPen.addEventListener("click", () => { selectTool("pen"); setDrawMode(true); });
+    toolEraser.addEventListener("click", () => { selectTool("eraser"); setDrawMode(true); });
+    widthThin.addEventListener("click", () => setWidth(PEN_THIN));
+    widthThick.addEventListener("click", () => setWidth(PEN_THICK));
+    document.getElementById("draw-undo").addEventListener("click", undo);
+    document.getElementById("draw-save").addEventListener("click", () => saveAnnotations());
+
+    // ==== PDF GÖRÜNTÜLEME ====
+    // Her sayfa, ekran genişliğine sığacak şekilde çizilir.
+    let renderToken = 0;
+
+    async function renderPdf(url) {
+      const token = ++renderToken;
+      pdfPages.innerHTML = "";
+      drawCanvases = new Map();
+      pdfStatus.textContent = "Yükleniyor…";
+
+      if (!window.pdfjsLib) {
+        pdfStatus.textContent = "PDF motoru yüklenemedi. 'Yeni sekmede aç' ile deneyin.";
+        return;
+      }
+
+      const isSoru = state.currentKind === "Örnek Soru";
+      try {
+        const doc = await pdfjsLib.getDocument(url).promise;
+        for (let n = 1; n <= doc.numPages; n++) {
+          if (token !== renderToken) return;
+          const page = await doc.getPage(n);
+          const base = page.getViewport({ scale: 1 });
+          const availableWidth = pdfPages.clientWidth - 24;
+          const cssScale = availableWidth / base.width;
+          const dpr = window.devicePixelRatio || 1;
+          const vp = page.getViewport({ scale: cssScale * dpr });
+
+          const wrap = el("div", "page-wrap");
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.floor(vp.width);
+          canvas.height = Math.floor(vp.height);
+          wrap.appendChild(canvas);
+
+          if (isSoru) {
+            const dc = document.createElement("canvas");
+            dc.className = "draw-c";
+            dc.width = canvas.width;
+            dc.height = canvas.height;
+            bindDraw(dc, n);
+            wrap.appendChild(dc);
+            drawCanvases.set(n, dc);
+          }
+          pdfPages.appendChild(wrap);
+          if (isSoru) drawPage(n);
+
+          await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+          pdfStatus.textContent = n + " / " + doc.numPages + " sayfa";
+        }
+        if (token === renderToken) pdfStatus.textContent = doc.numPages + " sayfa · Kaydırarak okuyabilirsiniz";
+      } catch (e) {
+        if (token !== renderToken) return;
+        // Dosya gerçekten yoksa bunu açıkça söyle
+        let exists = true;
+        try {
+          const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+          exists = r.ok;
+        } catch (_) { exists = true; }
+        pdfStatus.textContent = exists
+          ? "PDF açılamadı. 'Yeni sekmede aç' ile deneyin."
+          : "Dosya bulunamadı: " + url.split("/").pop() + " (GitHub'da pdf klasöründe olmalı)";
+      }
+    }
+
+    function openPdf(ders, kind) {
+      const file = kind === "Örnek Soru" ? ders.test : ders.file;
+      openFile(file, ders.name + " · " + kind,
+        state.donem.name + " · " + state.sinav.name + " · " + ders.sub, kind);
+    }
+
+    function openFile(file, title, meta, kind) {
+      state.currentFile = file;
+      state.currentTitle = title;
+      state.currentKind = kind;
+      const isSoru = kind === "Örnek Soru";
+
+      document.getElementById("pdf-title").textContent = title;
+      document.getElementById("pdf-meta").textContent = meta;
+      document.getElementById("pdf-open").href = file;
+      const dl = document.getElementById("pdf-download");
+      dl.href = file;
+      dl.setAttribute("download", file.split("/").pop());
+
+      annot = { pages: {} };
+      undoStack = [];
+      dirty = false;
+      drawBar.hidden = !isSoru;
+      setDrawMode(false);
+      selectTool("pen");
+      setWidth(penW);
+      setDrawStatus(null);
+
+      pdfView.hidden = false;
+      pdfPages.scrollTop = 0;
+      renderPdf(file);
+      if (isSoru && state.user) loadAnnotations(file);
+      history.pushState({ pdf: true }, "", "#pdf");
+    }
+
+    function closePdf(fromHistory) {
+      if (pdfView.hidden) return;
+      if (dirty && state.user && state.currentKind === "Örnek Soru") saveAnnotations();
+      pdfView.hidden = true;
+      renderToken++;
+      pdfPages.innerHTML = "";
+      drawCanvases = new Map();
+      setDrawMode(false);
+      state.currentFile = null;
+      annot = { pages: {} };
+      undoStack = [];
+      dirty = false;
+      if (!fromHistory && location.hash === "#pdf") history.back();
+    }
+
+    document.getElementById("pdf-back").addEventListener("click", () => {
+      if (dirty && !state.user && state.currentKind === "Örnek Soru" &&
+          !confirm("Çizimleriniz kaydedilmedi. Çıkmak istiyor musunuz?")) return;
+      closePdf(false);
+    });
+    window.addEventListener("popstate", () => closePdf(true));
+
+    // Kaydedilmemiş çizim varken sayfa kapanmasın
+    window.addEventListener("beforeunload", e => {
+      if (dirty && !pdfView.hidden) { e.preventDefault(); e.returnValue = ""; }
+    });
+
+    // Telefon döndürülünce sayfalar yeni genişliğe göre yeniden çizilsin
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (pdfView.hidden || !state.currentFile) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderPdf(state.currentFile), 300);
+    });
+
+    function render() {
+      if (state.view === "files") return renderFiles();
+      if (!state.sinif) return renderSinif();
+      if (!state.donem) return renderDonem();
+      if (!state.sinav) return renderSinav();
+      if (!state.tur) return renderTur();
+      return renderDers();
+    }
+
+    // Sitenin uykuya geçmemesi için her 30 saniyede kendi dosyasına hafif istek
+    setInterval(() => {
+      fetch("pdf/biyoloji-1-donem-1-yazili-senaryo2.pdf", { method: "HEAD", cache: "no-store" }).catch(() => {});
+    }, 30 * 1000);
+
+    buildColors();
+    renderAccount();
+    render();
+  </script>
+  <!-- Sosyal Bar (alt şerit reklam) -->
+  <script data-cfasync="false" src="https://bauval.org/14/0df81e7837b11d0ecbc28d57ec49c870"></script>
+</body>
+</html>
