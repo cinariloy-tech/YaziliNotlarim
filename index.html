@@ -483,744 +483,824 @@
     // ==== VERİ ====
     // Yeni sınav, dönem, ders veya PDF eklemek için yalnızca bu listeyi düzenleyin.
             const DATA =     [
-          {
+        {
                 "name": "9. Sınıf",
                 "donemler": [
-                      {
-                            "name": "1. Dönem",
-                            "sinavlar": [
-                                  {
-                                        "name": "1. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "Senaryo 3",
-                                                    "file": "pdf/turk-dili-ve-edebiyat-1-donem-1-yazili-senaryo3.pdf",
-                                                    "test": "pdf/turk-dili-ve-edebiyat-1-donem-1-ortak-yazili-test-senaryo3.pdf"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "Senaryo 2",
-                                                    "file": "pdf/tarih-1-donem-1-yazili-senaryo2.pdf",
-                                                    "test": "pdf/tarih-1-donem-1-ortak-yazili-test-senaryo2.pdf"
-                                              },
-                                              {
-                                                    "name": "Coğrafya",
-                                                    "sub": "Senaryo 2",
-                                                    "file": "pdf/cografya-1-donem-1-yazili-senaryo2.pdf",
-                                                    "test": "pdf/cografya-1-donem-1-ortak-yazili-test-senaryo2.pdf"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "Senaryo 1",
-                                                    "file": "pdf/fizik-1-donem-1-yazili-senaryo1.pdf",
-                                                    "test": "pdf/fizik-1-donem-1-ortak-yazili-test-senaryo1.pdf"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "Senaryo 3",
-                                                    "file": "pdf/kimya-1-donem-1-yazili-senaryo3.pdf",
-                                                    "test": "pdf/kimya-1-donem-1-ortak-yazili-test-senaryo3.pdf"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "Senaryo 2",
-                                                    "file": "pdf/biyoloji-1-donem-1-yazili-senaryo2.pdf"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "Senaryo 2",
-                                                    "file": "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-1-yazili-senaryo2.pdf",
-                                                    "test": "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-1-ortak-yazili-test-senaryo2.pdf"
-                                              }
-                                        ]
-                                  },
-                                  {
-                                        "name": "2. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "Konu anlatımı + açık uçlu sorular",
-                                                    "test": "pdf/ingilizce-1-donem-2-yazili-acik-uclu-sorular.pdf"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Coğrafya",
-                                                    "sub": "Konu anlatımı + açık uçlu sorular",
-                                                    "file": "pdf/cografya-1-donem-2-yazili-konu-anlatim-notlari.pdf",
-                                                    "test": "pdf/cografya-1-donem-2-yazili-acik-uclu-sorular.pdf"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "Konu anlatımı + açık uçlu sorular",
-                                                    "test": "pdf/fizik-1-donem-2-yazili-acik-uclu-sorular.pdf"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "Konu anlatımı + açık uçlu sorular",
-                                                    "file": "pdf/biyoloji-1-donem-2-yazili-konu-anlatim-notlari.pdf",
-                                                    "test": "pdf/biyoloji-1-donem-2-yazili-acik-uclu-sorular.pdf"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "Konu anlatımı + açık uçlu sorular",
-                                                    "file": "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-2-yazili-konu-anlatim-notlari.pdf",
-                                                    "test": "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-2-yazili-acik-uclu-sorular.pdf"
-                                              }
-                                        ]
-                                  }
-                            ]
-                      },
-                      {
-                            "name": "2. Dönem",
-                            "sinavlar": [
-                                  {
-                                        "name": "1. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Coğrafya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  },
-                                  {
-                                        "name": "2. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Coğrafya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  }
-                            ]
-                      }
+                        {
+                                "name": "1. Dönem",
+                                "sinavlar": [
+                                        {
+                                                "name": "1. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "Senaryo 3",
+                                                                "file": "pdf/turk-dili-ve-edebiyat-1-donem-1-yazili-senaryo3.pdf",
+                                                                "test": "pdf/turk-dili-ve-edebiyat-1-donem-1-ortak-yazili-test-senaryo3.pdf",
+                                                                "official": "https://meb.ai/ankmeb7"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb8"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb16"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "Senaryo 2",
+                                                                "file": "pdf/tarih-1-donem-1-yazili-senaryo2.pdf",
+                                                                "test": "pdf/tarih-1-donem-1-ortak-yazili-test-senaryo2.pdf",
+                                                                "official": "https://meb.ai/ankmeb13"
+                                                        },
+                                                        {
+                                                                "name": "Coğrafya",
+                                                                "sub": "Senaryo 2",
+                                                                "file": "pdf/cografya-1-donem-1-yazili-senaryo2.pdf",
+                                                                "test": "pdf/cografya-1-donem-1-ortak-yazili-test-senaryo2.pdf",
+                                                                "official": "https://meb.ai/ankmeb12"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "Senaryo 1",
+                                                                "file": "pdf/fizik-1-donem-1-yazili-senaryo1.pdf",
+                                                                "test": "pdf/fizik-1-donem-1-ortak-yazili-test-senaryo1.pdf",
+                                                                "official": "https://meb.ai/ankmeb9"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "Senaryo 3",
+                                                                "file": "pdf/kimya-1-donem-1-yazili-senaryo3.pdf",
+                                                                "test": "pdf/kimya-1-donem-1-ortak-yazili-test-senaryo3.pdf",
+                                                                "official": "https://meb.ai/ankmeb10"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "Senaryo 2",
+                                                                "file": "pdf/biyoloji-1-donem-1-yazili-senaryo2.pdf",
+                                                                "official": "https://meb.ai/ankmeb11"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "Senaryo 2",
+                                                                "file": "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-1-yazili-senaryo2.pdf",
+                                                                "test": "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-1-ortak-yazili-test-senaryo2.pdf",
+                                                                "official": "https://meb.ai/ankmeb15"
+                                                        },
+                                                        {
+                                                                "name": "Sağlık Bilgisi ve Trafik Kültürü",
+                                                                "sub": "Resmî konu-soru dağılımı · 5 senaryo",
+                                                                "official": "https://samsunodm.meb.gov.tr/meb_iys_dosyalar/2026_10/6ae5c4c131dec772837499_Sa%C4%9Fl%C4%B1k_Bilgisi_ve_Trafik.pdf"
+                                                        }
+                                                ]
+                                        },
+                                        {
+                                                "name": "2. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb7"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb8"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "Konu anlatımı + açık uçlu sorular",
+                                                                "test": "pdf/ingilizce-1-donem-2-yazili-acik-uclu-sorular.pdf",
+                                                                "official": "https://meb.ai/ankmeb16"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb13"
+                                                        },
+                                                        {
+                                                                "name": "Coğrafya",
+                                                                "sub": "Konu anlatımı + açık uçlu sorular",
+                                                                "file": "pdf/cografya-1-donem-2-yazili-konu-anlatim-notlari.pdf",
+                                                                "test": "pdf/cografya-1-donem-2-yazili-acik-uclu-sorular.pdf",
+                                                                "official": "https://meb.ai/ankmeb12"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "Konu anlatımı + açık uçlu sorular",
+                                                                "test": "pdf/fizik-1-donem-2-yazili-acik-uclu-sorular.pdf",
+                                                                "official": "https://meb.ai/ankmeb9"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb10"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "Konu anlatımı + açık uçlu sorular",
+                                                                "file": "pdf/biyoloji-1-donem-2-yazili-konu-anlatim-notlari.pdf",
+                                                                "test": "pdf/biyoloji-1-donem-2-yazili-acik-uclu-sorular.pdf",
+                                                                "official": "https://meb.ai/ankmeb11"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "Konu anlatımı + açık uçlu sorular",
+                                                                "file": "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-2-yazili-konu-anlatim-notlari.pdf",
+                                                                "test": "pdf/din-kulturu-ve-ahlak-bilgisi-1-donem-2-yazili-acik-uclu-sorular.pdf",
+                                                                "official": "https://meb.ai/ankmeb15"
+                                                        },
+                                                        {
+                                                                "name": "Sağlık Bilgisi ve Trafik Kültürü",
+                                                                "sub": "Resmî konu-soru dağılımı · 5 senaryo",
+                                                                "official": "https://samsunodm.meb.gov.tr/meb_iys_dosyalar/2026_10/6ae5c4c131dec772837499_Sa%C4%9Fl%C4%B1k_Bilgisi_ve_Trafik.pdf"
+                                                        }
+                                                ]
+                                        }
+                                ]
+                        },
+                        {
+                                "name": "2. Dönem",
+                                "sinavlar": [
+                                        {
+                                                "name": "1. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Coğrafya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        }
+                                                ]
+                                        },
+                                        {
+                                                "name": "2. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Coğrafya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        }
+                                                ]
+                                        }
+                                ]
+                        }
                 ]
-          },
-          {
+        },
+        {
                 "name": "10. Sınıf",
                 "donemler": [
-                      {
-                            "name": "1. Dönem",
-                            "sinavlar": [
-                                  {
-                                        "name": "1. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Coğrafya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Felsefe",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  },
-                                  {
-                                        "name": "2. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Coğrafya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Felsefe",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  }
-                            ]
-                      },
-                      {
-                            "name": "2. Dönem",
-                            "sinavlar": [
-                                  {
-                                        "name": "1. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Coğrafya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Felsefe",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  },
-                                  {
-                                        "name": "2. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Coğrafya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Felsefe",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  }
-                            ]
-                      }
+                        {
+                                "name": "1. Dönem",
+                                "sinavlar": [
+                                        {
+                                                "name": "1. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb7"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb8"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb16"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb13"
+                                                        },
+                                                        {
+                                                                "name": "Coğrafya",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb12"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb9"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb10"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb11"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb15"
+                                                        },
+                                                        {
+                                                                "name": "Felsefe",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb14"
+                                                        }
+                                                ]
+                                        },
+                                        {
+                                                "name": "2. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb7"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb8"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb16"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb13"
+                                                        },
+                                                        {
+                                                                "name": "Coğrafya",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb12"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb9"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb10"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb11"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb15"
+                                                        },
+                                                        {
+                                                                "name": "Felsefe",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb14"
+                                                        }
+                                                ]
+                                        }
+                                ]
+                        },
+                        {
+                                "name": "2. Dönem",
+                                "sinavlar": [
+                                        {
+                                                "name": "1. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Coğrafya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Felsefe",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        }
+                                                ]
+                                        },
+                                        {
+                                                "name": "2. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Coğrafya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Felsefe",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        }
+                                                ]
+                                        }
+                                ]
+                        }
                 ]
-          },
-          {
+        },
+        {
                 "name": "11. Sınıf",
                 "donemler": [
-                      {
-                            "name": "1. Dönem",
-                            "sinavlar": [
-                                  {
-                                        "name": "1. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Felsefe",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  },
-                                  {
-                                        "name": "2. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Felsefe",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  }
-                            ]
-                      },
-                      {
-                            "name": "2. Dönem",
-                            "sinavlar": [
-                                  {
-                                        "name": "1. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Felsefe",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  },
-                                  {
-                                        "name": "2. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Tarih",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Felsefe",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  }
-                            ]
-                      }
+                        {
+                                "name": "1. Dönem",
+                                "sinavlar": [
+                                        {
+                                                "name": "1. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb7"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb8"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb16"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb13"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb9"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb10"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb11"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb15"
+                                                        },
+                                                        {
+                                                                "name": "Felsefe",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb14"
+                                                        }
+                                                ]
+                                        },
+                                        {
+                                                "name": "2. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb7"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb8"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb16"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb13"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb9"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb10"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb11"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb15"
+                                                        },
+                                                        {
+                                                                "name": "Felsefe",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb14"
+                                                        }
+                                                ]
+                                        }
+                                ]
+                        },
+                        {
+                                "name": "2. Dönem",
+                                "sinavlar": [
+                                        {
+                                                "name": "1. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Felsefe",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        }
+                                                ]
+                                        },
+                                        {
+                                                "name": "2. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Tarih",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Felsefe",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        }
+                                                ]
+                                        }
+                                ]
+                        }
                 ]
-          },
-          {
+        },
+        {
                 "name": "12. Sınıf",
                 "donemler": [
-                      {
-                            "name": "1. Dönem",
-                            "sinavlar": [
-                                  {
-                                        "name": "1. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "T.C. İnkılap Tarihi ve Atatürkçülük",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  },
-                                  {
-                                        "name": "2. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "T.C. İnkılap Tarihi ve Atatürkçülük",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  }
-                            ]
-                      },
-                      {
-                            "name": "2. Dönem",
-                            "sinavlar": [
-                                  {
-                                        "name": "1. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "T.C. İnkılap Tarihi ve Atatürkçülük",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  },
-                                  {
-                                        "name": "2. Yazılı",
-                                        "dersler": [
-                                              {
-                                                    "name": "Türk Dili ve Edebiyatı",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Matematik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "İngilizce",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "T.C. İnkılap Tarihi ve Atatürkçülük",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Fizik",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Kimya",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Biyoloji",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              },
-                                              {
-                                                    "name": "Din Kültürü ve Ahlak Bilgisi",
-                                                    "sub": "İçerik hazırlanıyor"
-                                              }
-                                        ]
-                                  }
-                            ]
-                      }
+                        {
+                                "name": "1. Dönem",
+                                "sinavlar": [
+                                        {
+                                                "name": "1. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb7"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb8"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb16"
+                                                        },
+                                                        {
+                                                                "name": "T.C. İnkılap Tarihi ve Atatürkçülük",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb9"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb10"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb11"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb15"
+                                                        }
+                                                ]
+                                        },
+                                        {
+                                                "name": "2. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb7"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb8"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb16"
+                                                        },
+                                                        {
+                                                                "name": "T.C. İnkılap Tarihi ve Atatürkçülük",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb9"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb10"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb11"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor",
+                                                                "official": "https://meb.ai/ankmeb15"
+                                                        }
+                                                ]
+                                        }
+                                ]
+                        },
+                        {
+                                "name": "2. Dönem",
+                                "sinavlar": [
+                                        {
+                                                "name": "1. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "T.C. İnkılap Tarihi ve Atatürkçülük",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        }
+                                                ]
+                                        },
+                                        {
+                                                "name": "2. Yazılı",
+                                                "dersler": [
+                                                        {
+                                                                "name": "Türk Dili ve Edebiyatı",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Matematik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "İngilizce",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "T.C. İnkılap Tarihi ve Atatürkçülük",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Fizik",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Kimya",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Biyoloji",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        },
+                                                        {
+                                                                "name": "Din Kültürü ve Ahlak Bilgisi",
+                                                                "sub": "İçerik hazırlanıyor"
+                                                        }
+                                                ]
+                                        }
+                                ]
+                        }
                 ]
-          }
-    ];
+        }
+];
 
     // PDF motoru (pdf.js)
     if (window.pdfjsLib) {
@@ -1519,8 +1599,13 @@
       notBtn.addEventListener("click", () => { state.tur = "not"; render(); });
       const soruBtn = el("button", "big-btn alt", "Örnek Soru");
       soruBtn.addEventListener("click", () => { state.tur = "soru"; render(); });
+      const officialBtn = el("button", "big-btn", "Resmî Senaryo Tabloları");
+      officialBtn.style.gridColumn = "1 / -1";
+      officialBtn.style.background = "#475569";
+      officialBtn.addEventListener("click", () => { state.tur = "official"; render(); });
       row.appendChild(notBtn);
       row.appendChild(soruBtn);
+      row.appendChild(officialBtn);
       app.appendChild(row);
     }
 
@@ -1529,7 +1614,8 @@
       app.innerHTML = "";
       app.appendChild(backButton(() => { state.tur = null; render(); }));
       const isNot = state.tur === "not";
-      app.appendChild(el("h2", "", state.donem.name + " · " + state.sinav.name + " · " + (isNot ? "Notlar" : "Örnek Soru")));
+      const isOfficial = state.tur === "official";
+      app.appendChild(el("h2", "", state.donem.name + " · " + state.sinav.name + " · " + (isNot ? "Notlar" : isOfficial ? "Resmî Senaryo Tabloları" : "Örnek Soru")));
       const list = state.sinav.dersler;
       if (!list.length) {
         app.appendChild(el("p", "", "Bu bölümün dersleri henüz eklenmedi."));
@@ -1537,9 +1623,9 @@
       }
       const grid = el("div", "grid");
       list.forEach(d => {
-        const available = isNot ? !!d.file : !!d.test;
-        const item = choice(d.name, available ? d.sub : "İçerik hazırlanıyor", available
-          ? () => openPdf(d, isNot ? "Not" : "Örnek Soru")
+        const available = isNot ? !!d.file : isOfficial ? !!d.official : !!d.test;
+        const item = choice(d.name, available ? (isOfficial ? "MEB resmî tablo bağlantısı" : d.sub) : "İçerik hazırlanıyor", available
+          ? () => isOfficial ? openFile(d.official, d.name + " · Resmî Senaryo", state.donem.name + " · " + state.sinav.name, "Resmî Senaryo") : openPdf(d, isNot ? "Not" : "Örnek Soru")
           : () => {});
         if (!available) {
           item.disabled = true;
@@ -1835,6 +1921,10 @@
     }
 
     function openFile(file, title, meta, kind) {
+      if (/^https?:\/\//i.test(file)) {
+        window.open(file, "_blank", "noopener");
+        return;
+      }
       state.currentFile = file;
       state.currentTitle = title;
       state.currentKind = kind;
