@@ -465,7 +465,7 @@
       <button class="tool" id="tool-eraser">Silgi</button>
       <span class="colors" id="colors"></span>
       <label class="size-ctrl" title="Kalem ve silgi kalınlığını ayarla">
-        <span id="size-label">Boyut: 4px</span>
+        <span id="size-label">Kalem: 4px</span>
         <input type="range" id="size-range" min="2" max="48" value="4">
       </label>
       <button class="tool" id="width-thin">İnce</button>
@@ -1334,7 +1334,9 @@
             }
         ]
     }
-];u (pdf.js)
+];
+
+    // PDF motoru (pdf.js)
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
