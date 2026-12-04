@@ -562,30 +562,26 @@
                                                 "dersler": [
                                                         {
                                                                 "name": "Türk Dili ve Edebiyatı",
-                                                                "sub": "Detaylı konu anlatımı + açık uçlu sorular",
-                                                                "file": "pdf/9_sinif_edebiyat_2_yazili_not_ve_sorular.pdf",
-                                                                "test": "pdf/9_sinif_edebiyat_2_yazili_not_ve_sorular.pdf",
+                                                                "sub": "Detaylı konu anlatım notları",
+                                                                "file": "pdf/9. Sınıf Türk Dili ve Edebiyatı - Detaylı Konu Anlatım Notları.pdf",
                                                                 "official": "https://meb.ai/ankmeb7"
                                                         },
                                                         {
                                                                 "name": "Matematik",
-                                                                "sub": "Detaylı konu anlatımı + açık uçlu sorular",
-                                                                "file": "pdf/9_sinif_matematik_2_yazili_not_ve_sorular.pdf",
-                                                                "test": "pdf/9_sinif_matematik_2_yazili_not_ve_sorular.pdf",
+                                                                "sub": "Detaylı konu anlatım notları",
+                                                                "file": "pdf/9. Sınıf Matematik - Detaylı Konu Anlatım Notları.pdf",
                                                                 "official": "https://meb.ai/ankmeb8"
                                                         },
                                                         {
                                                                 "name": "İngilizce",
-                                                                "sub": "Konu anlatımı + açık uçlu sorular",
-                                                                "file": "pdf/9_sinif_ingilizce_2_yazili_notlari.pdf",
+                                                                "sub": "Açık uçlu sorular",
                                                                 "test": "pdf/ingilizce-1-donem-2-yazili-acik-uclu-sorular.pdf",
                                                                 "official": "https://meb.ai/ankmeb16"
                                                         },
                                                         {
                                                                 "name": "Tarih",
-                                                                "sub": "Detaylı konu anlatımı + açık uçlu sorular",
-                                                                "file": "pdf/9_sinif_tarih_2_yazili_not_ve_sorular.pdf",
-                                                                "test": "pdf/9_sinif_tarih_2_yazili_not_ve_sorular.pdf",
+                                                                "sub": "Detaylı konu anlatım notları",
+                                                                "file": "pdf/9. Sınıf Tarih - Detaylı Konu Anlatım Notları.pdf",
                                                                 "official": "https://meb.ai/ankmeb13"
                                                         },
                                                         {
@@ -597,16 +593,14 @@
                                                         },
                                                         {
                                                                 "name": "Fizik",
-                                                                "sub": "Konu anlatımı + açık uçlu sorular",
-                                                                "file": "pdf/9_sinif_fizik_2_yazili_notlari.pdf",
+                                                                "sub": "Açık uçlu sorular",
                                                                 "test": "pdf/fizik-1-donem-2-yazili-acik-uclu-sorular.pdf",
                                                                 "official": "https://meb.ai/ankmeb9"
                                                         },
                                                         {
                                                                 "name": "Kimya",
-                                                                "sub": "Detaylı konu anlatımı + açık uçlu sorular",
-                                                                "file": "pdf/9_sinif_kimya_2_yazili_not_ve_sorular.pdf",
-                                                                "test": "pdf/9_sinif_kimya_2_yazili_not_ve_sorular.pdf",
+                                                                "sub": "Detaylı konu anlatım notları",
+                                                                "file": "pdf/9. Sınıf Kimya - Detaylı Konu Anlatım Notları.pdf",
                                                                 "official": "https://meb.ai/ankmeb10"
                                                         },
                                                         {
@@ -625,9 +619,8 @@
                                                         },
                                                         {
                                                                 "name": "Sağlık Bilgisi ve Trafik Kültürü",
-                                                                "sub": "Detaylı konu anlatımı + açık uçlu sorular",
-                                                                "file": "pdf/9_sinif_saglik_bilgisi_2_yazili_not_ve_sorular.pdf",
-                                                                "test": "pdf/9_sinif_saglik_bilgisi_2_yazili_not_ve_sorular.pdf",
+                                                                "sub": "Detaylı konu anlatım notları",
+                                                                "file": "pdf/9. Sınıf Sağlık Bilgisi ve Trafik Kültürü - Detaylı Konu Anlatım Notları.pdf",
                                                                 "official": "https://samsunodm.meb.gov.tr/meb_iys_dosyalar/2026_10/6ae5c4c131dec772837499_Sa%C4%9Fl%C4%B1k_Bilgisi_ve_Trafik.pdf"
                                                         }
                                                 ]
@@ -1878,9 +1871,10 @@
         return;
       }
 
+      const encodedUrl = encodeURI(url);
       const isSoru = state.currentKind === "Örnek Soru";
       try {
-        const doc = await pdfjsLib.getDocument(url).promise;
+        const doc = await pdfjsLib.getDocument(encodedUrl).promise;
         for (let n = 1; n <= doc.numPages; n++) {
           if (token !== renderToken) return;
           const page = await doc.getPage(n);
@@ -1917,7 +1911,7 @@
         // Dosya gerçekten yoksa bunu açıkça söyle
         let exists = true;
         try {
-          const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+          const r = await fetch(encodedUrl, { method: "HEAD", cache: "no-store" });
           exists = r.ok;
         } catch (_) { exists = true; }
         pdfStatus.textContent = exists
@@ -1937,6 +1931,7 @@
         window.open(file, "_blank", "noopener");
         return;
       }
+      const safeHref = encodeURI(file);
       state.currentFile = file;
       state.currentTitle = title;
       state.currentKind = kind;
@@ -1944,9 +1939,9 @@
 
       document.getElementById("pdf-title").textContent = title;
       document.getElementById("pdf-meta").textContent = meta;
-      document.getElementById("pdf-open").href = file;
+      document.getElementById("pdf-open").href = safeHref;
       const dl = document.getElementById("pdf-download");
-      dl.href = file;
+      dl.href = safeHref;
       dl.setAttribute("download", file.split("/").pop());
 
       annot = { pages: {} };
