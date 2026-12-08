@@ -141,21 +141,6 @@
     .choice .arrow { margin-top: 10px; color: var(--accent); font-size: 0.9rem; font-weight: 600; }
 
     .files-sec { margin-top: 32px; }
-
-    .ad-slot {
-      max-width: 940px;
-      margin: 8px auto 16px;
-      padding: 0 20px;
-      min-height: 0;
-      border-radius: 12px;
-      text-align: center;
-    }
-    .ad-mob { display: none; }
-    .ad-desk { display: block; }
-    @media (max-width: 600px) {
-      .ad-mob { display: block; }
-      .ad-desk { display: none; }
-    }
     .bottom-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -415,34 +400,6 @@
   <div class="account" id="account"></div>
 
   <main id="app"></main>
-
-  <!-- Banner 320x50 (sadece telefon) -->
-  <div class="ad-slot ad-mob">
-    <script>
-      atOptions = {
-        'key' : '1610afa5d4b37596159ff111c67a22f9',
-        'format' : 'iframe',
-        'height' : 50,
-        'width' : 320,
-        'params' : {}
-      };
-    </script>
-    <script src="https://bauval.org/22/1610afa5d4b37596159ff111c67a22f9"></script>
-  </div>
-
-  <!-- Afiş 300x250 (telefon ve bilgisayar) -->
-  <div class="ad-slot">
-    <script>
-      atOptions = {
-        'key' : 'ee33d2e3a3299b678661497f03c8928c',
-        'format' : 'iframe',
-        'height' : 250,
-        'width' : 300,
-        'params' : {}
-      };
-    </script>
-    <script src="https://bauval.org/22/ee33d2e3a3299b678661497f03c8928c"></script>
-  </div>
 
   <footer>YazılıNotları &middot; 9. Sınıf ders notları</footer>
 
@@ -2116,7 +2073,5 @@
     renderAccount();
     render();
   </script>
-  <!-- Sosyal Bar (alt şerit reklam) -->
-  <script data-cfasync="false" src="https://bauval.org/14/0df81e7837b11d0ecbc28d57ec49c870"></script>
 </body>
 </html>
