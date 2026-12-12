@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Üç Kişi, Tek Görev | YazılıNotları</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--panel2:#1a2940;--line:#2b3d57;--text:#edf4ff;--muted:#9aabc3;--cyan:#5de1df;--yellow:#ffd166;--red:#ff647c;--green:#75e0a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#20385b 0,#0b1220 58%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}a{color:var(--cyan)}
+.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.brand{font-size:.9rem;color:var(--muted)}.brand a{text-decoration:none}.tag{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--cyan);font-size:.8rem}
+h1{font-size:clamp(1.8rem,5vw,3.1rem);line-height:1.05;margin:12px 0 8px;letter-spacing:-.04em}.lead{color:var(--muted);max-width:700px;margin:0 0 20px}
+.panel{background:linear-gradient(145deg,rgba(26,41,64,.96),rgba(16,27,43,.96));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px #0003}
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setup label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}.setup input{width:100%;background:#0c1626;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);outline:none}.setup input:focus{border-color:var(--cyan)}
+.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:800;background:var(--cyan);color:#09202a}.btn.secondary{background:#263b57;color:var(--text);border:1px solid #3b5270}.btn:disabled{opacity:.45;cursor:not-allowed}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.role{background:#101b2c;border:1px solid var(--line);border-radius:14px;padding:14px}.role .ico{font-size:1.7rem}.role h3{margin:7px 0 4px;font-size:1rem}.role p{margin:0;color:var(--muted);font-size:.88rem}
+.hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:16px 0}.stat{background:#0c1626;border:1px solid var(--line);border-radius:13px;padding:12px}.stat small{display:block;color:var(--muted);font-size:.75rem}.stat strong{font-size:1.35rem;font-variant-numeric:tabular-nums}.timer{text-align:center;font-size:2.1rem;font-weight:900;color:var(--yellow);font-variant-numeric:tabular-nums}.timer.danger{color:var(--red);animation:pulse .8s infinite alternate}@keyframes pulse{to{opacity:.55}}
+.progress{height:8px;border-radius:20px;background:#0a1422;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:100%;background:var(--cyan);transition:width .3s}
+.gamegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.cardhead h2{font-size:1.05rem;margin:0}.pill{font-size:.72rem;padding:5px 9px;border-radius:99px;background:#263b57;color:#c6d7ee}
+.vision{position:relative;min-height:205px;background:#070b12;border:1px solid #44536a;border-radius:14px;overflow:hidden;display:grid;place-items:center;margin-top:12px;filter:grayscale(1)}
+.vision:before{content:"";position:absolute;width:210px;height:145px;border:2px solid #9ba4b1;border-radius:50%;box-shadow:0 0 0 999px #000b;pointer-events:none}
+.clue{position:relative;z-index:1;text-align:center;color:#e6e6e6;padding:16px}.clue small{display:block;color:#b5b5b5;margin-bottom:9px}.symbols{font-size:2.1rem;letter-spacing:.25em;white-space:nowrap}.vision-note{font-size:.75rem;color:#a7a7a7;margin-top:12px}
+.signal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.signal{background:#0c1626;border:1px solid var(--line);border-radius:12px;padding:12px 5px;color:var(--text);font-size:1.5rem}.signal:active{transform:scale(.97);border-color:var(--cyan)}.signal span{display:block;font-size:.7rem;color:var(--muted);margin-top:4px}
+.feed{background:#0b1524;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:70px;margin-top:12px;color:var(--muted);font-size:.88rem}.feed strong{color:var(--cyan)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.key{padding:13px 5px;border-radius:12px;background:#0c1626;color:var(--text);border:1px solid var(--line);font-size:1.35rem}.key.selected{border-color:var(--yellow);background:#3a3423}.sequence{display:flex;gap:8px;margin:12px 0;min-height:48px}.slot{flex:1;display:grid;place-items:center;border:1px dashed #50627b;border-radius:10px;font-size:1.45rem;color:#70839e}.slot.filled{border-style:solid;border-color:var(--yellow);color:var(--yellow);background:#282719}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{margin-top:14px;padding:12px 14px;border-radius:12px;background:#102c27;border:1px solid #285c4c;color:#aaf0c7}.status.bad{background:#321b27;border-color:#704052;color:#ffb1bf}
+.hidden{display:none!important}.foot{color:var(--muted);text-align:center;font-size:.8rem;padding:22px 0}.modal{position:fixed;inset:0;background:#030811df;display:grid;place-items:center;padding:18px;z-index:5}.modalbox{max-width:520px;width:100%;text-align:center;background:#17253a;border:1px solid var(--line);border-radius:20px;padding:24px}.modalbox h2{font-size:1.8rem;margin:5px 0}.modalbox p{color:var(--muted)}
+@media(max-width:760px){.setup,.gamegrid{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.hud{grid-template-columns:1fr auto 1fr}.stat{padding:9px}.stat strong{font-size:1.05rem}.vision:before{width:185px}.wrap{padding:13px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><a href="/">← YazılıNotları</a> / Mini Oyun</div><div class="tag">3 ROL · TAKIM OYUNU</div></div>
+  <h1>Üç Kişi,<br><span style="color:var(--cyan)">Tek Görev.</span></h1>
+  <p class="lead">Terk edilmiş bir araştırma istasyonunda enerji çekirdeği kontrolden çıktı. Üç oyuncu, farklı kısıtlamalarıyla birlikte çalışıp çekirdeği süre bitmeden sakinleştirmeli.</p>
+  <section id="setup" class="panel">
+    <h2 style="margin-top:0">Takımını kur</h2>
+    <p style="color:var(--muted);margin-top:-5px">Bu sürüm aynı cihazda üç kişiyle oynanır. Herkes kendi rol kartına bakar; gerçek hayatta konuşabilirsiniz ama Dilsiz oyuncu yalnızca simgelerle mesaj gönderir.</p>
+    <div class="setup">
+      <div><label for="p1">Kör oyuncu adı</label><input id="p1" maxlength="16" placeholder="Oyuncu 1"></div>
+      <div><label for="p2">Dilsiz oyuncu adı</label><input id="p2" maxlength="16" placeholder="Oyuncu 2"></div>
+      <div><label for="p3">Felç oyuncu adı</label><input id="p3" maxlength="16" placeholder="Oyuncu 3"></div>
+      <div><label for="level">Zorluk</label><select id="level" style="width:100%;background:#0c1626;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text)"><option value="90">Kolay · 90 saniye</option><option value="65" selected>Normal · 65 saniye</option><option value="45">Zor · 45 saniye</option></select></div>
+    </div>
+    <div class="rules">
+      <div class="role"><div class="ico">◉</div><h3>Kör — Dar görüş</h3><p>Ekranı siyah-beyaz görür. Görüş alanı dar bir pencereyle sınırlıdır; ipucunu okuyup takımına aktarır.</p></div>
+      <div class="role"><div class="ico">🤐</div><h3>Dilsiz — Simgeler</h3><p>Oyun içinde yazı yazamaz veya konuşma mesajı gönderemez. Yalnızca üç simgeyle işaret verebilir.</p></div>
+      <div class="role"><div class="ico">♿</div><h3>Felç — Sabit panel</h3><p>Karakteri yerinden ayrılamaz. Sabit kontrol paneline gelen sırayı girerek görevi tamamlamaya çalışır.</p></div>
+    </div>
+    <button class="btn" id="start">Görevi Başlat →</button>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="hud">
+      <div class="stat"><small>GÖREV</small><strong id="round">01 / 01</strong><div class="progress"><span id="bar"></span></div></div>
+      <div class="timer" id="timer">01:05</div>
+      <div class="stat" style="text-align:right"><small>ÇEKİRDEK DURUMU</small><strong id="state">KRİTİK</strong><div style="color:var(--muted);font-size:.75rem">Süre bitmeden sırayı gir</div></div>
+    </div>
+    <div class="gamegrid">
+      <article class="panel">
+        <div class="cardhead"><h2>◉ Kör oyuncu: <span id="name1">Oyuncu 1</span></h2><span class="pill">GÖRÜŞ KISITLI</span></div>
+        <p style="color:var(--muted);font-size:.86rem">Sadece dar görüş penceresindeki şekil sırasını incele. Renkler özellikle kaldırıldı.</p>
+        <div class="vision"><div class="clue"><small>ÇEKİRDEK İPUCU · ŞEKİL SIRASI</small><div class="symbols" id="clue">● ▲ ◆</div><div class="vision-note">Siyah-beyaz / dar görüş</div></div></div>
+        <div class="feed">İpucunu takım arkadaşlarına aktar. Renk değil, <strong>şekillerin sırası</strong> önemlidir.</div>
+      </article>
+      <article class="panel">
+        <div class="cardhead"><h2>🤐 Dilsiz oyuncu: <span id="name2">Oyuncu 2</span></h2><span class="pill">SESSİZ İLETİŞİM</span></div>
+        <p style="color:var(--muted);font-size:.86rem">Kör oyuncudan aldığın sırayı, aşağıdaki simgelerle panele gönder. Serbest mesaj alanı yok.</p>
+        <div class="signal-grid">
+          <button class="signal" data-signal="●" aria-label="Daire">●<span>DAİRE</span></button>
+          <button class="signal" data-signal="▲" aria-label="Üçgen">▲<span>ÜÇGEN</span></button>
+          <button class="signal" data-signal="◆" aria-label="Baklava">◆<span>BAKLAVA</span></button>
+        </div>
+        <div class="feed" id="signals"><strong>Sinyal kutusu:</strong> Henüz işaret gönderilmedi.</div>
+        <div class="actions"><button class="btn secondary" id="clearSignals">Sinyalleri Temizle</button></div>
+      </article>
+      <article class="panel" style="grid-column:1/-1">
+        <div class="cardhead"><h2>♿ Felç oyuncu: <span id="name3">Oyuncu 3</span></h2><span class="pill">SABİT KONTROL PANELİ</span></div>
+        <p style="color:var(--muted);font-size:.86rem">Karakter hareket etmez. Dilsiz oyuncunun gönderdiği şekilleri sırayla seç ve çekirdeği sakinleştir.</p>
+        <div class="sequence" id="sequence"><div class="slot">?</div><div class="slot">?</div><div class="slot">?</div></div>
+        <div class="keypad">
+          <button class="key" data-key="●">●</button><button class="key" data-key="▲">▲</button><button class="key" data-key="◆">◆</button>
+        </div>
+        <div class="actions"><button class="btn secondary" id="undo">Son seçimi geri al</button><button class="btn" id="submit">Sırayı Onayla</button></div>
+        <div class="feed" id="panelFeed">Kontrol paneli hazır. Üç şekil seçilince sırayı onayla.</div>
+      </article>
+    </div>
+    <div id="status" class="status">Görev başladı. Takım olarak iletişim kurun!</div>
+  </section>
+  <div class="foot">Kurgu bir takım bulmacasıdır. Gerçek patlayıcılar veya gerçek cihazlar hakkında bilgi içermez.</div>
+</div>
+<div class="modal hidden" id="result"><div class="modalbox"><div style="font-size:3rem" id="resultIcon">⚡</div><h2 id="resultTitle">Görev tamamlandı!</h2><p id="resultText"></p><button class="btn" id="again">Yeniden Oyna</button> <a class="btn secondary" href="/" style="display:inline-block;text-decoration:none">Siteye dön</a></div></div>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const shapes=["●","▲","◆"];
+ let target=[],chosen=[],signals=[],time=65,left=65,tick=null,ended=false;
+ const names=()=>[$("p1").value.trim()||"Oyuncu 1",$("p2").value.trim()||"Oyuncu 2",$("p3").value.trim()||"Oyuncu 3"];
+ function randomSequence(){return Array.from({length:3},()=>shapes[Math.floor(Math.random()*shapes.length)]);}
+ function renderSequence(){
+   $("sequence").innerHTML="";
+   for(let i=0;i<3;i++){const d=document.createElement("div");d.className="slot"+(chosen[i]?" filled":"");d.textContent=chosen[i]||"?";$("sequence").appendChild(d);}
+   document.querySelectorAll("[data-key]").forEach(b=>b.classList.toggle("selected",chosen.includes(b.dataset.key)));
+ }
+ function renderSignals(){
+   $("signals").innerHTML="<strong>Sinyal kutusu:</strong> "+(signals.length?signals.map(s=>s).join("　"):"Henüz işaret gönderilmedi.");
+ }
+ function setStatus(msg,bad=false){$("status").textContent=msg;$("status").classList.toggle("bad",bad);}
+ function end(win){
+   if(ended)return;ended=true;clearInterval(tick);
+   $("resultIcon").textContent=win?"✨":"⏱️";
+   $("resultTitle").textContent=win?"Çekirdek sakinleştirildi!":"Süre doldu!";
+   $("resultText").textContent=win?"Üç rol birlikte çalıştı ve görevi tamamladı. Harika takım çalışması!":"Bu turda süre bitti. İsterseniz yeniden deneyip daha iyi iletişim kurabilirsiniz.";
+   $("result").classList.remove("hidden");
+ }
+ function updateTimer(){
+   const m=String(Math.floor(left/60)).padStart(2,"0"),s=String(left%60).padStart(2,"0");
+   $("timer").textContent=m+":"+s;$("timer").classList.toggle("danger",left<=15);
+   $("bar").style.width=(left/time*100)+"%";
+   if(left<=0)end(false);
+ }
+ $("start").addEventListener("click",()=>{
+   time=Number($("level").value);left=time;ended=false;chosen=[];signals=[];target=randomSequence();
+   const n=names();$("name1").textContent=n[0];$("name2").textContent=n[1];$("name3").textContent=n[2];
+   $("clue").textContent=target.join("　");$("setup").classList.add("hidden");$("game").classList.remove("hidden");
+   $("state").textContent="KRİTİK";$("panelFeed").textContent="Kontrol paneli hazır. Üç şekil seçilince sırayı onayla.";
+   renderSequence();renderSignals();updateTimer();setStatus("Görev başladı. Kör oyuncu ipucunu okusun; Dilsiz oyuncu simgelerle aktarsın.");
+   tick=setInterval(()=>{if(!ended){left--;updateTimer();}},1000);
+ });
+ document.querySelectorAll("[data-signal]").forEach(b=>b.addEventListener("click",()=>{
+   if(ended)return;if(signals.length>=3){setStatus("Üç sinyal gönderildi. Gerekirse temizleyip tekrar gönderin.",true);return;}
+   signals.push(b.dataset.signal);renderSignals();setStatus("Sembol sinyali gönderildi. Felç oyuncu paneline aktarabilir.");
+ }));
+ $("clearSignals").addEventListener("click",()=>{signals=[];renderSignals();});
+ document.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>{
+   if(ended||chosen.length>=3)return;chosen.push(b.dataset.key);renderSequence();
+ }));
+ $("undo").addEventListener("click",()=>{if(!ended){chosen.pop();renderSequence();}});
+ $("submit").addEventListener("click",()=>{
+   if(ended)return;if(chosen.length!==3){$("panelFeed").textContent="Önce üç şekli de seçmelisin.";return;}
+   const ok=chosen.every((v,i)=>v===target[i]);
+   if(ok){$("state").textContent="GÜVENLİ";$("panelFeed").textContent="Doğru sıra! Enerji çekirdeği sakinleşti.";setStatus("Başarılı! Üç oyuncunun iş birliği görevi tamamladı.");end(true);}
+   else{$("panelFeed").textContent="Bu sıra doğru değil. Yeniden deneyin; kalan süreniz var.";setStatus("Sıra eşleşmedi. Birbirinizle tekrar iletişim kurun.",true);chosen=[];renderSequence();}
+ });
+ $("again").addEventListener("click",()=>{$("result").classList.add("hidden");$("game").classList.add("hidden");$("setup").classList.remove("hidden");$("timer").classList.remove("danger");});
+})();
+</script>
+</body>
+</html>
