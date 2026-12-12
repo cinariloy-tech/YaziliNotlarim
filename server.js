@@ -259,15 +259,14 @@ async function handleApi(req, res, url) {
 function serveStatic(req, res, pathname) {
   let rel;
   try {
-    rel = pathname === "/" ? "index.html" : (pathname === "/oyun" || pathname === "/oyun/") ? "game.html" : decodeURIComponent(pathname.slice(1));
+    rel = pathname === "/" ? "index.html" : decodeURIComponent(pathname.slice(1));
   } catch (e) {
     return sendJson(res, 400, { error: "Geçersiz adres." });
   }
   const full = path.normalize(path.join(ROOT, rel));
   const isIndex = full === path.join(ROOT, "index.html");
-  const isGame = full === path.join(ROOT, "game.html");
   const isPdf = full.startsWith(path.join(ROOT, "pdf") + path.sep);
-  if (!isIndex && !isGame && !isPdf) return sendJson(res, 404, { error: "Bulunamadı." });
+  if (!isIndex && !isPdf) return sendJson(res, 404, { error: "Bulunamadı." });
 
   fs.stat(full, (err, st) => {
     if (err || !st.isFile()) return sendJson(res, 404, { error: "Bulunamadı." });
@@ -275,7 +274,7 @@ function serveStatic(req, res, pathname) {
     res.writeHead(200, {
       "Content-Type": MIME[ext] || "application/octet-stream",
       "Content-Length": st.size,
-      "Cache-Control": (isIndex || isGame) ? "no-cache" : "public, max-age=300",
+      "Cache-Control": isIndex ? "no-cache" : "public, max-age=300",
       "X-Content-Type-Options": "nosniff",
     });
     if (req.method === "HEAD") return res.end();
