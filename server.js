@@ -265,8 +265,9 @@ function serveStatic(req, res, pathname) {
   }
   const full = path.normalize(path.join(ROOT, rel));
   const isIndex = full === path.join(ROOT, "index.html");
+  const isGame = full === path.join(ROOT, "game.html");
   const isPdf = full.startsWith(path.join(ROOT, "pdf") + path.sep);
-  if (!isIndex && !isPdf) return sendJson(res, 404, { error: "Bulunamadı." });
+  if (!isIndex && !isGame && !isPdf) return sendJson(res, 404, { error: "Bulunamadı." });
 
   fs.stat(full, (err, st) => {
     if (err || !st.isFile()) return sendJson(res, 404, { error: "Bulunamadı." });
@@ -274,7 +275,7 @@ function serveStatic(req, res, pathname) {
     res.writeHead(200, {
       "Content-Type": MIME[ext] || "application/octet-stream",
       "Content-Length": st.size,
-      "Cache-Control": isIndex ? "no-cache" : "public, max-age=300",
+      "Cache-Control": (isIndex || isGame) ? "no-cache" : "public, max-age=300",
       "X-Content-Type-Options": "nosniff",
     });
     if (req.method === "HEAD") return res.end();
