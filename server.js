@@ -259,7 +259,7 @@ async function handleApi(req, res, url) {
 function serveStatic(req, res, pathname) {
   let rel;
   try {
-    rel = pathname === "/" ? "index.html" : decodeURIComponent(pathname.slice(1));
+    rel = pathname === "/" ? "index.html" : (pathname === "/oyun" || pathname === "/oyun/") ? "game.html" : decodeURIComponent(pathname.slice(1));
   } catch (e) {
     return sendJson(res, 400, { error: "Geçersiz adres." });
   }
